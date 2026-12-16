@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'app.web.mnu_med1_qbank.twa'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "app.web.mnu_med1_qbank.twa"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+
+        manifestPlaceholders = [
+            hostName: "mnu-med1-qbank.web.app",
+            defaultUrl: "https://mnu-med1-qbank.web.app/index.html",
+            launcherName: "Q Bank MNU",
+            assetStatements: '[{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "web", "site": "https://mnu-med1-qbank.web.app"}}]'
+        ]
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("release.keystore")
+            storePassword System.getenv("KEYSTORE_PASS") ?: "mnu_qbank_2026"
+            keyAlias "qbank"
+            keyPassword System.getenv("KEYSTORE_PASS") ?: "mnu_qbank_2026"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}
